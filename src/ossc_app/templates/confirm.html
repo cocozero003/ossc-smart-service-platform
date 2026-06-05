@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="UTF-8"><title>ยืนยันการจอง - OSSC</title>
+<style>
+body {font-family: Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px; text-align: center;}
+img {margin-top: 20px;}
+a.button {display: inline-block; padding: 10px 16px; background: #28a745; color: white; text-decoration: none; border-radius: 6px;}
+</style></head>
+<body>
+<h1>การจองเสร็จสมบูรณ์</h1>
+<p>รหัสการจอง: <strong>{{ booking_code }}</strong></p>
+<p>วันที่ {{ date }} เวลา {{ start_time }} - {{ end_time }}</p>
+<p>ช่องทาง: {{ channel }}</p>
+<img src="{{ qr_path }}" alt="QR Code">
+<p><a class="button" href="/appointments">ดูการจองของฉัน</a></p>
+</body></html>

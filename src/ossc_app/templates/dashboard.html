@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="UTF-8"><title>Dashboard - OSSC</title>
+<style>
+body {font-family: Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px;}
+a.button {display: block; margin: 10px 0; padding: 12px; background: #17a2b8; color: white; text-decoration: none; text-align: center; border-radius: 6px;}
+</style></head>
+<body>
+<h1>ยินดีต้อนรับ, {{ user["full_name"] }}</h1>
+<a href="/book" class="button">จองคิว</a>
+<a href="/appointments" class="button">ดูการจองของฉัน</a>
+{% if user["is_admin"] == 1 %}
+<a href="/admin/dashboard" class="button">แดชบอร์ดผู้ดูแลระบบ</a>
+{% endif %}
+<a href="/logout" class="button">ออกจากระบบ</a>
+</body></html>

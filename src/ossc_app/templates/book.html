@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="UTF-8"><title>จองคิว - OSSC</title>
+<style>
+body {font-family: Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px;}
+label {display: block; margin-top: 12px;}
+select, button {width: 100%; padding: 10px; margin-top: 4px;}
+button {background: #28a745; color: white; border: 0; border-radius: 6px; margin-top: 16px;}
+</style>
+<script>
+function filterTypes() {
+    const cat = document.getElementById('category_id').value;
+    const type = document.getElementById('type_id');
+    let first = -1;
+    for (let i=0; i<type.options.length; i++) {
+        const visible = type.options[i].getAttribute('data-cat') === cat;
+        type.options[i].hidden = !visible;
+        if (visible && first === -1) first = i;
+    }
+    if (first >= 0) type.selectedIndex = first;
+}
+</script></head>
+<body onload="filterTypes()">
+<h1>เลือกหมวดบริการ</h1>
+<form method="post" action="/screening">
+<label>หมวดบริการ</label>
+<select id="category_id" name="category_id" onchange="filterTypes()" required>
+{% for cat in categories %}
+<option value="{{ cat['id'] }}">{{ cat['name'] }}</option>
+{% endfor %}
+</select>
+<label>ประเภทคำปรึกษา</label>
+<select id="type_id" name="type_id" required>
+{% for t in types %}
+<option value="{{ t['id'] }}" data-cat="{{ t['category_id'] }}">{{ t['name'] }}</option>
+{% endfor %}
+</select>
+<button type="submit">ถัดไป</button>
+</form>
+</body></html>

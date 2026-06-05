@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="UTF-8"><title>Screening - OSSC</title>
+<style>
+body {font-family: Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px;}
+label {display: block; margin-top: 12px;}
+select, textarea, button {width: 100%; padding: 10px; margin-top: 4px;}
+textarea {height: 100px;}
+button {background: #28a745; color: white; border: 0; border-radius: 6px; margin-top: 16px;}
+</style></head>
+<body>
+<h1>แบบสอบถามเบื้องต้น</h1>
+<p>หมวดบริการ: {{ category['name'] }} / ประเภท: {{ service_type['name'] }}</p>
+<form method="post" action="/slots">
+<input type="hidden" name="category_id" value="{{ category_id }}">
+<input type="hidden" name="type_id" value="{{ type_id }}">
+<label>ช่องทางบริการ</label>
+<select name="channel" required><option value="onsite">Onsite</option><option value="online">Online</option></select>
+<label>ประเด็นที่ต้องการปรึกษา</label>
+<textarea name="issue" required></textarea>
+<button type="submit">เลือกเวลานัดหมาย</button>
+</form>
+</body></html>

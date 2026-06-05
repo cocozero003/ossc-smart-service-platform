@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="UTF-8"><title>การจองของฉัน - OSSC</title>
+<style>
+body {font-family: Arial, sans-serif; max-width: 980px; margin: 0 auto; padding: 24px;}
+table {width: 100%; border-collapse: collapse;}
+th, td {border: 1px solid #ccc; padding: 8px;}
+th {background: #f2f2f2;}
+</style></head>
+<body>
+<h1>รายการการจองของฉัน</h1>
+<table>
+<tr><th>วันที่</th><th>เวลา</th><th>หมวด</th><th>ประเภท</th><th>ช่องทาง</th><th>รหัสจอง</th></tr>
+{% for a in appointments %}
+<tr>
+<td>{{ a['date'] }}</td><td>{{ a['start_time'] }} - {{ a['end_time'] }}</td>
+<td>{{ a['category_name'] }}</td><td>{{ a['type_name'] }}</td><td>{{ a['channel'] }}</td><td>{{ a['booking_code'] }}</td>
+</tr>
+{% endfor %}
+</table>
+<p><a href="/dashboard">กลับสู่แดชบอร์ด</a></p>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="UTF-8"><title>เลือกเวลา - OSSC</title>
+<style>
+body {font-family: Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px;}
+label {display: block; margin-top: 12px;}
+select, button {width: 100%; padding: 10px; margin-top: 4px;}
+button {background: #007BFF; color: white; border: 0; border-radius: 6px; margin-top: 16px;}
+</style>
+<script>
+const slots = {{ available_slots|tojson }};
+function updateTimes() {
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time');
+    time.innerHTML = '';
+    const list = slots[date] || [];
+    for (const pair of list) {
+        const opt = document.createElement('option');
+        opt.value = pair[0] + '|' + pair[1];
+        opt.text = pair[0] + ' - ' + pair[1];
+        time.add(opt);
+    }
+}
+</script></head>
+<body onload="updateTimes()">
+<h1>เลือกวันที่และเวลา</h1>
+<form method="post" action="/confirm">
+<input type="hidden" name="category_id" value="{{ category_id }}">
+<input type="hidden" name="type_id" value="{{ type_id }}">
+<input type="hidden" name="channel" value="{{ channel }}">
+<input type="hidden" name="issue" value="{{ issue }}">
+<label>วันที่</label>
+<select id="date" name="date" onchange="updateTimes()" required>
+{% for date_str, times in available_slots.items() %}
+<option value="{{ date_str }}">{{ date_str }}</option>
+{% endfor %}
+</select>
+<label>เวลา</label>
+<select id="time" name="time" required></select>
+<button type="submit">ยืนยันการจอง</button>
+</form>
+</body></html>
